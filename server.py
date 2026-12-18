@@ -1,7 +1,7 @@
 import os, json, time, requests
 from flask import Flask, request, jsonify, send_from_directory
 
-app = Flask(__name__, static_folder="static")
+app = Flask(__name__, static_folder=None)
 API_KEY = os.environ["ANTHROPIC_API_KEY"]          # set in Render dashboard
 MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")
 DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT_PER_IP", "15"))  # protects your cost
@@ -46,4 +46,4 @@ def analyze():
 
 @app.get("/")
 def index():
-    return send_from_directory("static", "index.html")
+    return send_from_directory(".", "index.html")
